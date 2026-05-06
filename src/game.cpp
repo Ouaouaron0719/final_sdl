@@ -2,6 +2,7 @@
 #include "entity.h"
 #include "transform_component.h"
 #include "rectangle_render_component.h"
+#include "cell_component.h"
 
 #include <memory>
 Game::Game()
@@ -32,7 +33,7 @@ Game::Game()
                 SDL_Color{240, 240, 240, 255},
                 true
             );
-
+            cell->AddComponent<CellComponent>(row, col);
             Entities.push_back(std::move(cell));
         }
     }

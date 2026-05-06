@@ -13,6 +13,8 @@ add_executable(SDLExam
         src/transform_component.h
         src/rectangle_render_component.h
         src/rectangle_render_component.cpp
+        src/cell_component.h
+        src/cell_component.cpp
 )
 
 find_package(SDL3 REQUIRED CONFIG)
