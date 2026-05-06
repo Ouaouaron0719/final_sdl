@@ -16,8 +16,8 @@ CellComponent::CellComponent(int row, int col)
 
 void CellComponent::HandleEvent(Game* game, Entity* owner, const SDL_Event& e)
 {
-    (void)game;
-
+    if (game->GameOver)//By GPT
+        return;
     if (e.type != SDL_EVENT_MOUSE_BUTTON_DOWN)
         return;
 

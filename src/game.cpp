@@ -129,6 +129,41 @@ void ApplyWind(
         }
     }
 }
+bool Game::IsBoardFull()
+{
+    for (auto* cell : Cells)
+    {
+        auto* cellComp = cell->GetComponent<CellComponent>();
+
+        if (!cellComp)
+            continue;
+
+        if (cellComp->State == CellState::Unplanted)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+void Game::CheckGameEnd()
+{
+    if (CurrentRound <= 7)
+        return;
+
+    GameOver = true;
+    PlayerWon = IsBoardFull();
+
+    if (PlayerWon)
+    {
+        SDL_Log("Victory!");
+    }
+    else
+    {
+        SDL_Log("Defeat!");
+    }
+}
 void Game::DrawWindUI()//By GPT
 {
     const float startX = 650.f;
@@ -185,7 +220,7 @@ void Game::Run()
                 running = false;
             if (e.type == SDL_EVENT_KEY_DOWN)
             {
-                if (e.key.key == SDLK_SPACE)
+                if (e.key.key == SDLK_SPACE && !GameOver)
                 {
                     if (HasPlantedThisTurn)
                     {
@@ -201,6 +236,7 @@ void Game::Run()
                             SDL_Log("Wind: %d", wind);
                         }
                         CurrentRound++;
+                        CheckGameEnd();
 
                         //SDL_Log("Round: %d", CurrentRound);
                     }
