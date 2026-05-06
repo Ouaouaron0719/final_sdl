@@ -34,6 +34,7 @@ public:
     bool IsBoardFull();
     void CheckGameEnd();
     void DrawWindUI();//By GPT
+    void DrawGameOverUI();
     void Run();
 };
 #endif //SDL_EXAM_TEMPLATE_GAME_APP_H

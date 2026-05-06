@@ -206,6 +206,32 @@ void Game::DrawWindUI()//By GPT
         SDL_RenderRect(Renderer, &box);
     }
 }
+void Game::DrawGameOverUI()
+{
+    if (!GameOver)
+        return;
+
+    SDL_FRect panel{
+        250.f,
+        220.f,
+        300.f,
+        120.f
+    };
+
+    if (PlayerWon)
+    {
+        SDL_SetRenderDrawColor(Renderer, 40, 180, 80, 230);
+    }
+    else
+    {
+        SDL_SetRenderDrawColor(Renderer, 180, 50, 50, 230);
+    }
+
+    SDL_RenderFillRect(Renderer, &panel);
+
+    SDL_SetRenderDrawColor(Renderer, 255, 255, 255, 255);
+    SDL_RenderRect(Renderer, &panel);
+}
 void Game::Run()
 {
     bool running = true;
@@ -262,6 +288,7 @@ void Game::Run()
             if (ent->Alive)
                 ent->Draw(this);
         DrawWindUI();
+        DrawGameOverUI();
         SDL_RenderPresent(Renderer);
     }
 }
