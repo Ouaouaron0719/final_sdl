@@ -20,7 +20,19 @@ public:
         Components.push_back(std::move(c));
         return raw;
     }
+    template<typename T>
+    T* GetComponent()
+    {
+        for (auto& c : Components)
+        {
+            if (auto casted = dynamic_cast<T*>(c.get()))
+            {
+                return casted;
+            }
+        }
 
+        return nullptr;
+    }
     void Update(Game* game, float dt)
     {
         for (auto& c : Components)

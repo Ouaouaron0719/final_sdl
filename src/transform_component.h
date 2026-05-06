@@ -6,6 +6,7 @@
 #define SDLEXAMTEMPLATE_TRANSFORM_COMPONENT_H
 #pragma once
 #include "component.h"
+#include <SDL3/SDL.h>//Suggested by GPT
 
 class TransformComponent : public Component
 {

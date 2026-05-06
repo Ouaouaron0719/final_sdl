@@ -1,6 +1,9 @@
 #include "game.h"
 #include "entity.h"
+#include "transform_component.h"
+#include "rectangle_render_component.h"
 
+#include <memory>
 Game::Game()
 {
     SDL_Init(SDL_INIT_VIDEO);
@@ -8,7 +11,31 @@ Game::Game()
     Window = SDL_CreateWindow("les Pissenlits VS le Vent", 800, 600, 0);
     Renderer = SDL_CreateRenderer(Window, nullptr);
     SDL_SetRenderVSync(Renderer, true);
+    const float cellSize = 70.f;
+    const float gap = 5.f;
 
+    const float boardWidth = 5 * cellSize + 4 * gap;
+    const float startX = 800.f / 2.f - boardWidth / 2.f;
+    const float startY = 100.f;
+
+    for (int row = 0; row < 5; ++row)
+    {
+        for (int col = 0; col < 5; ++col)
+        {
+            auto cell = std::make_unique<Entity>();
+
+            float x = startX + col * (cellSize + gap);
+            float y = startY + row * (cellSize + gap);
+
+            cell->AddComponent<TransformComponent>(x, y, cellSize, cellSize);
+            cell->AddComponent<RectangleRenderComponent>(
+                SDL_Color{240, 240, 240, 255},
+                true
+            );
+
+            Entities.push_back(std::move(cell));
+        }
+    }
 }
 
 Game::~Game()

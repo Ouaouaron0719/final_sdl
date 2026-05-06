@@ -11,6 +11,8 @@ add_executable(SDLExam
         src/component.cpp
         src/transform_component.cpp
         src/transform_component.h
+        src/rectangle_render_component.h
+        src/rectangle_render_component.cpp
 )
 
 find_package(SDL3 REQUIRED CONFIG)
