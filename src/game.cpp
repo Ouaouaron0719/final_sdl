@@ -5,7 +5,7 @@ Game::Game()
 {
     SDL_Init(SDL_INIT_VIDEO);
 
-    Window = SDL_CreateWindow("SDL Exam", 800, 600, 0);
+    Window = SDL_CreateWindow("les Pissenlits VS le Vent", 800, 600, 0);
     Renderer = SDL_CreateRenderer(Window, nullptr);
     SDL_SetRenderVSync(Renderer, true);
 

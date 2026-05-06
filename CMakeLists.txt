@@ -9,6 +9,8 @@ add_executable(SDLExam
         src/game.cpp
         src/entity.cpp
         src/component.cpp
+        src/transform_component.cpp
+        src/transform_component.h
 )
 
 find_package(SDL3 REQUIRED CONFIG)
