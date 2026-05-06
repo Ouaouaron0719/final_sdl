@@ -25,9 +25,9 @@ public:
     CellComponent(int row, int col);
 
     void HandleEvent(Game* game, Entity* owner, const SDL_Event& e) override;
+    void SetState(Entity* owner, CellState newState);
 
 private:
-    void SetState(Entity* owner, CellState newState);
     bool IsMouseInside(Entity* owner, float mouseX, float mouseY);
 };
 #endif //SDLEXAMTEMPLATE_CELL_COMPONENT_H
