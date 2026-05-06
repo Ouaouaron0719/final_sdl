@@ -58,7 +58,19 @@ void Game::Run()
         {
             if (e.type == SDL_EVENT_QUIT)
                 running = false;
+            if (e.type == SDL_EVENT_KEY_DOWN)
+            {
+                if (e.key.key == SDLK_SPACE)
+                {
+                    if (HasPlantedThisTurn)
+                    {
+                        HasPlantedThisTurn = false;
+                        CurrentRound++;
 
+                        SDL_Log("Round: %d", CurrentRound);
+                    }
+                }
+            }
             for (auto& ent : Entities)
                 if (ent->Alive)
                     ent->HandleEvent(this, e);

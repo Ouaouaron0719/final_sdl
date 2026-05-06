@@ -13,6 +13,8 @@ class Game
 public:
     SDL_Window* Window = nullptr;
     SDL_Renderer* Renderer = nullptr;
+    int CurrentRound = 1;
+    bool HasPlantedThisTurn = false;
 
     std::vector<std::unique_ptr<Entity>> Entities;
 

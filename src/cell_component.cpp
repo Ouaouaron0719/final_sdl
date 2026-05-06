@@ -6,6 +6,7 @@
 #include "entity.h"
 #include "transform_component.h"
 #include "rectangle_render_component.h"
+#include "game.h"
 
 CellComponent::CellComponent(int row, int col)
 {
@@ -31,7 +32,11 @@ void CellComponent::HandleEvent(Game* game, Entity* owner, const SDL_Event& e)
 
     if (State == CellState::Unplanted || State == CellState::Seeded)
     {
-        SetState(owner, CellState::Flowered);
+        if (!game->HasPlantedThisTurn)
+        {
+            SetState(owner, CellState::Flowered);
+            game->HasPlantedThisTurn = true;
+        }
     }
 }
 
